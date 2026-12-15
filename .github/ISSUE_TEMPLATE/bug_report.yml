@@ -1,0 +1,24 @@
+name: "🐛 问题反馈（Bug Report）"
+description: "遇到报错、卡顿或格式转换异常？欢迎反馈帮助我们快速修复。"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: "问题描述与复现步骤"
+      placeholder: "1. 点击了哪里...\n2. 拖入了什么格式的文件...\n3. 出现了什么提示或现象..."
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: "系统与硬件配置"
+      placeholder: "例如：Windows 11 / RTX 3060 6G / 24GB 内存，或 macOS M4 16GB"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "报错截图或控制台日志（可选）"
+      placeholder: "可直接粘贴截图或报错文字"

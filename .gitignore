@@ -1,0 +1,27 @@
+# Local user data, projects & runtime caches (never commit personal designs!)
+data/
+projects/
+assets_library/
+bundled_models/
+engines/
+scripts/exports_temp/
+*.db
+*.db-wal
+*.db-shm
+
+# Python / OS artifacts
+.venv/
+.venv_mac/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.desktop_deps/
+build_dist/
+_tmp/
+*.spec
+_video_tmp/
+assets/promo/raw_keyvisuals/
+assets/promo/*.mp4
+*.lnk
+.codex/

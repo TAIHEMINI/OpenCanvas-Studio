@@ -1,0 +1,46 @@
+name: "💡 痛点许愿池（功能建议 / 新格式支持）"
+description: "留下你在日常设计工作中最崩溃的痛点或最想要的功能，点赞最高的需求优先排期制作！"
+title: "[许愿] "
+labels: ["wishlist", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢支持 **OpenCanvas Studio**！把你平时做设计最耗时间、最烦人的环节写在这里，社区点赞（👍）越多的功能越优先上线。
+  - type: dropdown
+    id: category
+    attributes:
+      label: "这个需求属于哪个环节？"
+      options:
+        - "📄 全格式输入输出与互转（办公 / PSD / SVG / 3D）"
+        - "🗂️ 项目管理归类 / 甲方文档 AI 解读 / 头脑风暴"
+        - "🖼️ 2D 图像与矢量精修（抠图 / 放大 / 去水印 / SVG）"
+        - "🧊 720° 3D 展台 / 包装刀模与工艺"
+        - "📐 展板排版 / 字体 / 印前交付"
+        - "📡 局域网协作 / 本地 AI 模型向导 / 性能体验"
+        - "其他创意需求"
+    validations:
+      required: true
+  - type: textarea
+    id: pain
+    attributes:
+      label: "你现在遇到的真实痛点是什么？"
+      placeholder: "例如：平时收到客户发的 .cdr / .ai 文件经常打不开，或者希望一键把多张展板导出成长图..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "你希望 OpenCanvas Studio 怎么帮你解决？"
+      placeholder: "越具体越好，比如点哪个入口、输入什么、输出什么格式"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: "你的主力工作电脑"
+      options:
+        - "Windows（独显 / 核显）"
+        - "macOS Apple Silicon (M1/M2/M3/M4)"
+        - "Windows + macOS 双机使用"
+        - "Linux"
