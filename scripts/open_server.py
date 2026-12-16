@@ -467,10 +467,11 @@ class OpenCanvasHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": True, **studio_assets.canvas_versions_api("GET", {}, query, DB_PATH)})
                 return
             if path == "/api/project/filebox":
-                asset, ctype, dl = studio_filebox.fetch_asset(query, DB_PATH)
-                if isinstance(asset, dict):
-                    self._send_json({"ok": True, **asset})
+                res = studio_filebox.fetch_asset(query, DB_PATH)
+                if isinstance(res, dict):
+                    self._send_json({"ok": True, **res})
                 else:
+                    asset, ctype, dl = res
                     self._send_bytes(Path(asset).read_bytes(), ctype, "private, max-age=3600", dl or "")
                 return
             if path == "/api/project/materials":
@@ -640,6 +641,9 @@ class OpenCanvasHandler(BaseHTTPRequestHandler):
                 return
             if path == "/api/agent/export-board":
                 self._send_json({"ok": True, **canvas_agent_api.export_artboards_headless(body, DB_PATH, EXPORTS_TEMP_DIR)})
+                return
+            if path == "/api/project/filebox-ocr":
+                self._send_json({"ok": True, **studio_filebox.recognize(body, DB_PATH)})
                 return
             if path == "/api/project/canvas-versions":
                 self._send_json({"ok": True, **studio_assets.canvas_versions_api("POST", body, query, DB_PATH)})

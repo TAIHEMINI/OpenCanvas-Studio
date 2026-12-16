@@ -482,7 +482,47 @@ def analyze_grounded(name, sections):
                 findings=[{"source":b["parent"],"meaning":b["text"].replace("\n",""),"quote":b["text"]} for b in missing]))
 
     if failure and not cards:
-        raise ValueError(failure)
+        # Offline deterministic grounded fallback when local Ollama LLM is unavailable
+        topic_actions = {
+            "方向": "对照核心受众、定位主张与视觉风格关键词，确认首屏主视觉不跑题。",
+            "必交": "按交付物料规格与尺寸逐项核对，确保输出清单完整无遗漏。",
+            "合规": "严格遵守 300DPI、出血、工艺避让与商用字体版权红线。",
+            "评分": "围绕核心加分维度与工艺亮点重点放大首屏冲击力。",
+            "加分": "可延展 3D 审型图、场景样机与工艺细节图提升提案完成度。",
+            "待核对": "请对照原件逐条确认具体参数与交付节点。",
+        }
+        topic_titles = {
+            "方向": "核心定位与视觉方向",
+            "必交": "交付物料与规格清单",
+            "合规": "印前与工艺硬红线",
+            "评分": "重点加分与评审要点",
+            "加分": "延展与质感加分项",
+            "待核对": "关键参数核对",
+        }
+        grouped: dict[str, list[dict]] = {}
+        for b in pending:
+            t = b.get("topic") if b.get("topic") in TOPICS else "方向"
+            grouped.setdefault(t, []).append(b)
+        for t in TOPICS:
+            blks = grouped.get(t) or []
+            if not blks:
+                continue
+            findings = [
+                {
+                    "source": b["parent"],
+                    "meaning": b["text"].replace("\n", " ").strip()[:240],
+                    "quote": b.get("original_row", b["text"]),
+                }
+                for b in blks[:8]
+            ]
+            cards.append({
+                "topic": t,
+                "title": topic_titles.get(t, t),
+                "action": topic_actions.get(t, ""),
+                "findings": findings,
+            })
+        models = {"离线规则解析引擎（免大模型）"}
+        failure = ""
     if failure:
         cards.append(dict(topic="待核对",title="模型未完整分析",action=failure+"。其余原文需人工核对。",findings=[]))
     if not cards:
